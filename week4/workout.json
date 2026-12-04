@@ -19,5 +19,9 @@
   ],
   "duration_seconds": 2080,
   "format_note": "4 блока по 2 круга · интервалы 45/20",
-  "path": "week4/"
+  "path": "week4/",
+  "difficulty": {
+    "value": 4,
+    "max": 4
+  }
 }

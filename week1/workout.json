@@ -14,5 +14,9 @@
     "мобильность",
     "баланс"
   ],
-  "path": "week1/"
+  "path": "week1/",
+  "difficulty": {
+    "value": 2,
+    "max": 4
+  }
 }

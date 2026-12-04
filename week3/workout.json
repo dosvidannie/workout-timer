@@ -38,5 +38,9 @@
       "href": "../versions/35-min.html"
     }
   ],
-  "format_note": "v4 с отметками и весами · вход через ChatGPT"
+  "format_note": "v4 с отметками и весами · вход через ChatGPT",
+  "difficulty": {
+    "value": 1,
+    "max": 4
+  }
 }

@@ -14,6 +14,10 @@
       "мобильность",
       "баланс"
     ],
+    "difficulty": {
+      "value": 2,
+      "max": 4
+    },
     "path": "week1/"
   },
   {
@@ -83,6 +87,10 @@
       "координация",
       "связки"
     ],
+    "difficulty": {
+      "value": 1,
+      "max": 4
+    },
     "main_seconds": 2151,
     "format_note": "v4 с отметками и весами · вход через ChatGPT",
     "path": "week3/",
@@ -116,6 +124,10 @@
     "features": [
       "баланс"
     ],
+    "difficulty": {
+      "value": 4,
+      "max": 4
+    },
     "duration_seconds": 2080,
     "format_note": "4 блока по 2 круга · интервалы 45/20",
     "path": "week4/"
