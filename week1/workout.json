@@ -1,0 +1,18 @@
+{
+  "week": 1,
+  "id": "week1-fitness-yoga",
+  "title": "Фитнес-йога",
+  "type": "фитнес-йога",
+  "focus": [
+    "корпус"
+  ],
+  "equipment": [
+    "коврик"
+  ],
+  "modes": [],
+  "features": [
+    "мобильность",
+    "баланс"
+  ],
+  "path": "week1/"
+}

@@ -1,0 +1,42 @@
+{
+  "week": 3,
+  "id": "week3-inertia",
+  "title": "Тренировка на инерции",
+  "type": "силовая",
+  "focus": [
+    "всё тело"
+  ],
+  "equipment": [
+    "гантели",
+    "коврик",
+    "небольшой мяч"
+  ],
+  "equipment_tags": [
+    "гантели",
+    "коврик",
+    "мяч"
+  ],
+  "modes": [
+    "динамика"
+  ],
+  "features": [
+    "инерция",
+    "баланс",
+    "координация",
+    "связки"
+  ],
+  "main_seconds": 2151,
+  "path": "week3/",
+  "primary_url": "https://trenirovka-s-otmetkami.galkina-a-97.chatgpt.site/training",
+  "alternate_links": [
+    {
+      "label": "Копия с отметками в браузере",
+      "href": "../week3/"
+    },
+    {
+      "label": "35-минутный таймер",
+      "href": "../versions/35-min.html"
+    }
+  ],
+  "format_note": "v4 с отметками и весами · вход через ChatGPT"
+}

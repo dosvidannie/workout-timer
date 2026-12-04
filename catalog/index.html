@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3f8">
+  <title>Каталог тренировок</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script type="module" src="catalog.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="page-heading">
+      <h1>Каталог тренировок</h1>
+    </header>
+
+    <form id="filters" class="filters" aria-label="Фильтры тренировок" hidden>
+      <div class="search-row">
+        <label for="search">Поиск
+          <input id="search" name="query" type="search" placeholder="Например, гантели и статика" autocomplete="off">
+        </label>
+        <label for="week">Неделя
+          <select id="week" name="week"><option value="">Все недели</option></select>
+        </label>
+      </div>
+      <div id="quick-filters" class="filter-grid"></div>
+      <details class="advanced">
+        <summary>Ещё фильтры</summary>
+        <div id="advanced-filters" class="filter-grid">
+          <label for="duration">Длительность
+            <select id="duration" name="duration">
+              <option value="">Любая</option>
+              <option value="short">До 30 минут</option>
+              <option value="medium">30–44 минуты</option>
+              <option value="long">45 минут и больше</option>
+            </select>
+          </label>
+          <label for="difficulty">Сложность
+            <select id="difficulty" name="difficulty">
+              <option value="">Любая</option>
+              <option value="1">1 из 4</option>
+              <option value="2">2 из 4</option>
+              <option value="3">3 из 4</option>
+              <option value="4">4 из 4</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <section aria-label="Тренировки по неделям">
+      <div class="result-bar">
+        <p id="status" role="status">Загружаю тренировки…</p>
+        <button id="clear-filters" type="reset" form="filters" hidden>Сбросить фильтры</button>
+      </div>
+      <div id="workouts" class="workouts"></div>
+    </section>
+    <noscript><p>Для поиска и фильтров включите JavaScript.</p></noscript>
+  </main>
+
+  <template id="workout-card">
+    <article class="card">
+      <div class="card-meta">
+        <span data-field="week" class="week"></span>
+        <span data-field="duration" class="duration" hidden></span>
+      </div>
+      <h2 data-field="title"></h2>
+      <p data-field="format" class="format" hidden></p>
+      <dl class="facts">
+        <div><dt>Акцент</dt><dd data-field="focus"></dd></div>
+        <div><dt>Инвентарь</dt><dd data-field="equipment"></dd></div>
+        <div data-row="features"><dt>В программе</dt><dd data-field="features"></dd></div>
+        <div data-row="difficulty" hidden><dt>Сложность</dt><dd data-field="difficulty"></dd></div>
+      </dl>
+      <div class="card-links">
+        <a class="open" data-field="primary" hidden>Открыть тренировку</a>
+        <span class="unavailable" data-field="unavailable" hidden>Файл пока недоступен</span>
+        <div class="alternate-links" data-field="alternates" hidden></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
