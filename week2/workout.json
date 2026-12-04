@@ -1,0 +1,115 @@
+{
+  "week": 2,
+  "type": "силовая",
+  "title": "Силовая · плечи, руки, пресс и ягодицы",
+  "focus": [
+    "плечи",
+    "руки",
+    "пресс",
+    "ягодицы"
+  ],
+  "focus_note": "Основной акцент — плечи, руки и пресс; ягодицы — дополнительный.",
+  "equipment": [
+    "гантели до 2 кг",
+    "резинка №2",
+    "резинка №3",
+    "резинка №5",
+    "коврик"
+  ],
+  "modes": [
+    "динамика",
+    "статика",
+    "пружинки"
+  ],
+  "features": [
+    "связки",
+    "односторонняя работа"
+  ],
+  "difficulty": {
+    "value": 3,
+    "max": 4,
+    "condition": "При гантелях от 1,5 кг и резинке №3 в упражнениях на руки. В карточках для отдельных упражнений сохранена №2."
+  },
+  "id": "week2-bands-dumbbells",
+  "url": "https://dosvidannie.github.io/workout-timer/week2/",
+  "path": "week2/",
+  "duration_seconds": 3100,
+  "main_seconds": 1600,
+  "warmup_seconds": 600,
+  "cooldown_seconds": 600,
+  "talk_seconds": 300,
+  "rounds": 2,
+  "intervals": {
+    "dynamic": 40,
+    "static": 20,
+    "pulse": 20,
+    "rest": 20
+  },
+  "exercises": [
+    {
+      "id": "a1",
+      "name": "Сгибание рук → жим вверх → разведение рук",
+      "equipment": [
+        "dumbbell",
+        "band"
+      ],
+      "band_level": 3,
+      "sides": 1
+    },
+    {
+      "id": "a4",
+      "name": "Выпад назад + подъём руки перед собой",
+      "equipment": [
+        "dumbbell",
+        "band"
+      ],
+      "band_level": 2,
+      "sides": 2
+    },
+    {
+      "id": "a3",
+      "name": "Присед с наклоном → тяга двумя руками",
+      "equipment": [
+        "dumbbell",
+        "band"
+      ],
+      "band_level": 2,
+      "sides": 1
+    },
+    {
+      "id": "b7",
+      "name": "Выпад назад + подъём одной руки в сторону",
+      "equipment": [
+        "dumbbell"
+      ],
+      "band_level": null,
+      "sides": 2
+    },
+    {
+      "id": "bridge",
+      "name": "Ягодичный мост с гантелями на тазу",
+      "equipment": [
+        "dumbbell",
+        "band"
+      ],
+      "band_level": 5,
+      "sides": 1
+    },
+    {
+      "id": "c5",
+      "name": "Разворот из планки с выносом ноги",
+      "equipment": [],
+      "band_level": null,
+      "sides": 1
+    },
+    {
+      "id": "b8",
+      "name": "Боковая планка с подъёмом ноги",
+      "equipment": [
+        "dumbbell"
+      ],
+      "band_level": null,
+      "sides": 2
+    }
+  ]
+}
