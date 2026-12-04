@@ -3,6 +3,8 @@ const status = document.querySelector('#status');
 const list = document.querySelector('#workouts');
 const template = document.querySelector('#workout-card');
 const clear = document.querySelector('#clear-filters');
+const muscleOptions = ['грудные мышцы', 'ноги', 'спина'];
+const equipmentOptions = ['фитнес-лента', 'кроссовки'];
 
 const equipmentTags = workout => workout.equipment_tags ?? workout.equipment ?? [];
 const sortedValues = values => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'ru'));
@@ -118,13 +120,23 @@ function matches(workout, query) {
     && words(query.get('query')).filter(word => word !== 'и' && word !== 'с').every(word => searchable.includes(word));
 }
 
+function compareWorkouts(first, second, order) {
+  const byWeek = first.week - second.week;
+  if (!order) return byWeek;
+
+  const a = first.difficulty?.value;
+  const b = second.difficulty?.value;
+  if (a == null || b == null) return Number(a == null) - Number(b == null) || byWeek;
+  return (order === 'easy' ? a - b : b - a) || byWeek;
+}
+
 function initialize(workouts) {
   const quick = document.querySelector('#quick-filters');
   const advanced = document.querySelector('#advanced-filters');
 
   addOptions(document.querySelector('#week'), workouts.map(({ week }) => [week, 'Неделя ' + week]));
-  addChoices(quick, 'focus', 'Мышцы', workouts.flatMap(workout => workout.focus ?? []));
-  addChoices(quick, 'equipment', 'Инвентарь', workouts.flatMap(equipmentTags));
+  addChoices(quick, 'focus', 'Мышцы', [...muscleOptions, ...workouts.flatMap(workout => workout.focus ?? [])]);
+  addChoices(quick, 'equipment', 'Инвентарь', [...equipmentOptions, ...workouts.flatMap(equipmentTags)]);
   addChoices(advanced, 'modes', 'Режимы', ['динамика', 'статика', 'пружинки']);
   addChoices(advanced, 'features', 'Особенности', ['ускорения', ...workouts.flatMap(workout => workout.features ?? [])]);
 
@@ -140,11 +152,18 @@ function initialize(workouts) {
   advanced.prepend(typeLabel);
 
   const cards = workouts.map(workout => ({ workout, element: makeCard(workout) }));
-  list.replaceChildren(...cards.map(({ element }) => element));
   const plural = new Intl.PluralRules('ru');
+  let currentOrder;
 
   function render() {
     const query = new FormData(filters);
+    const order = query.get('sort');
+    if (order !== currentOrder) {
+      cards.sort((a, b) => compareWorkouts(a.workout, b.workout, order));
+      list.replaceChildren(...cards.map(({ element }) => element));
+      currentOrder = order;
+    }
+
     let count = 0;
     for (const { workout, element } of cards) {
       const visible = matches(workout, query);

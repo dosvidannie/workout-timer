@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3f8">
   <title>Каталог тренировок</title>
-  <link rel="stylesheet" href="catalog.css">
-  <script type="module" src="catalog.js?v=2"></script>
+  <link rel="stylesheet" href="catalog.css?v=3">
+  <script type="module" src="catalog.js?v=3"></script>
 </head>
 <body>
   <main class="layout">
@@ -21,6 +21,13 @@
         </label>
         <label for="week">Неделя
           <select id="week" name="week"><option value="">Все недели</option></select>
+        </label>
+        <label for="sort">Сортировка
+          <select id="sort" name="sort">
+            <option value="">По неделям</option>
+            <option value="easy">От лёгких к сложным</option>
+            <option value="hard">От сложных к лёгким</option>
+          </select>
         </label>
       </div>
       <div id="quick-filters" class="filter-grid"></div>
