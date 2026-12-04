@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3f8">
   <title>Каталог тренировок</title>
-  <link rel="stylesheet" href="catalog.css?v=3">
-  <script type="module" src="catalog.js?v=3"></script>
+  <link rel="stylesheet" href="catalog.css?v=4">
+  <script type="module" src="catalog.js?v=4"></script>
 </head>
 <body>
   <main class="layout">
@@ -34,14 +34,6 @@
       <details class="advanced">
         <summary>Ещё фильтры</summary>
         <div id="advanced-filters" class="filter-grid">
-          <label for="duration">Длительность
-            <select id="duration" name="duration">
-              <option value="">Любая</option>
-              <option value="short">До 30 минут</option>
-              <option value="medium">30–44 минуты</option>
-              <option value="long">45 минут и больше</option>
-            </select>
-          </label>
           <label for="difficulty">Сложность
             <select id="difficulty" name="difficulty">
               <option value="">Любая</option>
@@ -67,10 +59,7 @@
 
   <template id="workout-card">
     <article class="card">
-      <div class="card-meta">
-        <span data-field="week" class="week"></span>
-        <span data-field="duration" class="duration" hidden></span>
-      </div>
+      <span data-field="week" class="week"></span>
       <h2 data-field="title"></h2>
       <p data-field="format" class="format" hidden></p>
       <dl class="facts">

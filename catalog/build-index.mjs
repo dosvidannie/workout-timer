@@ -4,8 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const catalogFields = [
   'week', 'title', 'type', 'focus', 'focus_note', 'equipment', 'equipment_tags',
-  'modes', 'features', 'difficulty', 'duration_seconds', 'main_seconds',
-  'format_note', 'path', 'primary_url', 'alternate_links',
+  'modes', 'features', 'difficulty', 'format_note', 'path', 'primary_url', 'alternate_links',
 ];
 
 const workouts = readdirSync(root, { withFileTypes: true })

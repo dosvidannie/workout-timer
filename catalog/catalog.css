@@ -154,8 +154,8 @@ legend { margin-bottom: .4rem; padding: 0; font-size: .9rem; font-weight: 650; }
   box-shadow: 0 3px 12px #39225208;
 }
 
-.card-meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .week {
+  align-self: flex-start;
   color: var(--accent-strong);
   background: var(--tint);
   padding: .3rem .65rem;
@@ -163,7 +163,6 @@ legend { margin-bottom: .4rem; padding: 0; font-size: .9rem; font-weight: 650; }
   font-size: .875rem;
   font-weight: 680;
 }
-.duration { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .card h2 { line-height: 1.15; letter-spacing: -.035em; font-size: clamp(1.43rem, 3vw, 1.85rem); margin: .85rem 0; }
 .format { color: var(--muted); margin-bottom: .65rem; }
 .facts { padding: .55rem 0 1.2rem; display: grid; gap: .55rem; }
@@ -198,5 +197,4 @@ legend { margin-bottom: .4rem; padding: 0; font-size: .9rem; font-weight: 650; }
 @media (max-width: 26rem) {
   .search-row { grid-template-columns: 1fr; gap: .65rem; }
   .facts > div { grid-template-columns: 5.15rem minmax(0, 1fr); }
-  .card-meta { flex-wrap: wrap; }
 }

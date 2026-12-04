@@ -40,10 +40,6 @@ function addOptions(select, values) {
   }
 }
 
-function formatTime(seconds) {
-  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-}
-
 function displayRow(card, field, value) {
   const element = card.querySelector('[data-field="' + field + '"]');
   element.textContent = value;
@@ -54,11 +50,8 @@ function displayRow(card, field, value) {
 
 function makeCard(workout) {
   const card = template.content.firstElementChild.cloneNode(true);
-  const duration = workout.duration_seconds ? formatTime(workout.duration_seconds)
-    : workout.main_seconds ? formatTime(workout.main_seconds) + ' · основная часть' : '';
   displayRow(card, 'week', 'Неделя ' + workout.week);
   displayRow(card, 'title', workout.title);
-  displayRow(card, 'duration', duration);
   displayRow(card, 'format', workout.format_note ?? '');
   displayRow(card, 'focus', workout.focus_note ?? (workout.focus ?? []).join(', '));
   displayRow(card, 'equipment', (workout.equipment ?? []).join(', '));
@@ -90,18 +83,10 @@ function makeCard(workout) {
   return card;
 }
 
-function durationGroup(seconds) {
-  if (seconds == null) return '';
-  if (seconds < 1800) return 'short';
-  if (seconds < 2700) return 'medium';
-  return 'long';
-}
-
 function matches(workout, query) {
   const exactFields = {
     week: String(workout.week),
     type: workout.type,
-    duration: durationGroup(workout.duration_seconds),
     difficulty: String(workout.difficulty?.value ?? ''),
   };
   const groups = {
