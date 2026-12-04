@@ -166,7 +166,7 @@ function initialize(workouts) {
 }
 
 try {
-  const response = await fetch('./workouts.json');
+  const response = await fetch('./workouts.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error('Workout index HTTP ' + response.status);
   initialize(await response.json());
 } catch (error) {
