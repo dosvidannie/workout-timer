@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const catalogFields = [
-  'week', 'title', 'type', 'focus', 'focus_note', 'equipment', 'equipment_tags',
+  'week', 'date', 'title', 'type', 'focus', 'focus_note', 'equipment', 'equipment_tags',
   'modes', 'features', 'difficulty', 'format_note', 'path', 'primary_url', 'alternate_links',
 ];
 

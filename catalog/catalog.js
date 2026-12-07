@@ -53,6 +53,11 @@ function makeCard(workout) {
   displayRow(card, 'week', 'Неделя ' + workout.week);
   displayRow(card, 'title', workout.title);
   displayRow(card, 'format', workout.format_note ?? '');
+  if (workout.date) {
+    const [year, month, day] = workout.date.split('-');
+    displayRow(card, 'date', [day, month, year].join('.'));
+    card.querySelector('[data-field="date"]').dateTime = workout.date;
+  }
   displayRow(card, 'focus', workout.focus_note ?? (workout.focus ?? []).join(', '));
   displayRow(card, 'equipment', (workout.equipment ?? []).join(', '));
   displayRow(card, 'features', [...(workout.modes ?? []), ...(workout.features ?? [])].join(', '));
