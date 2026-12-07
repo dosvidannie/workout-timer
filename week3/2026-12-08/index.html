@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ef">
   <title>неделя 3 · баланс и координация — кор и спина</title>
-  <link rel="stylesheet" href="workout.css?v=4">
-  <script defer src="workout.js?v=4"></script>
+  <link rel="stylesheet" href="workout.css?v=5">
+  <script defer src="workout.js?v=5"></script>
 </head>
 <body>
 <div class="layout">
@@ -16,7 +16,7 @@
     <h1>баланс<br>и координация</h1>
     <p class="intro-focus">силовая тренировка на кор и спину</p>
     <div class="overview">
-      <span><strong>56:20</strong> по таймеру</span>
+      <span><strong>60:00</strong> по таймеру</span>
       <span><strong>31:20</strong> основная часть</span>
       <span><strong>60 / 60 / 20</strong> кор, с</span>
       <span><strong>60 / 20</strong> спина, с</span>
@@ -28,7 +28,7 @@
     <img class="timer-image" id="timer-image" alt="" decoding="async" hidden>
     <div class="clock-group">
       <span id="clock" role="timer" aria-label="до конца этапа">10:00</span>
-      <span id="remaining">осталось 56:20</span>
+      <span id="remaining">осталось 1:00:00</span>
     </div>
     <div class="timer-details">
       <div class="timer-announcement" aria-live="polite" aria-atomic="true">
@@ -61,7 +61,8 @@
       <li><a href="#block-3"><span>26:00</span> кор · координация и скручивания</a></li>
       <li><a href="#block-4"><span>35:00</span> спина и контроль лопаток</a></li>
       <li><a href="#cool"><span>41:20</span> заминка</a></li>
-      <li><a href="#talk"><span>51:20</span> общение</a></li>
+      <li><a href="#bonus"><span>51:20</span> бонус · массаж пресса</a></li>
+      <li><a href="#talk"><span>55:00</span> общение</a></li>
     </ol>
     <button type="button" id="main-start">перейти к основной части</button>
     <a class="interval-link" href="#intervals">расписание по секундам ↓</a>
@@ -774,14 +775,35 @@
       <h2>заминка</h2>
       <p>спокойно подвигай грудным отделом и бёдрами, разгрузи кисти. заверши несколькими спокойными дыхательными циклами.</p>
     </section>
+    <section class="simple-stage bonus-stage" id="bonus">
+      <p class="section-meta">51:20–55:00 · бонус</p>
+      <h2>массаж пресса</h2>
+      <p>если есть время, запусти отдельный таймер. основной таймер продолжит идти до общения.</p>
+      <div class="bonus-timer" aria-label="отдельный таймер массажа">
+        <div class="bonus-clock-group">
+          <span id="bonus-clock" role="timer" aria-label="до конца этапа массажа">0:20</span>
+          <span id="bonus-phase" aria-live="polite">готов к старту</span>
+          <span id="bonus-round"></span>
+        </div>
+        <div class="bonus-settings">
+          <label for="bonus-rounds">круги</label>
+          <input id="bonus-rounds" type="number" inputmode="numeric" min="1" step="1" value="7">
+          <span>20 с работа · 10 с отдых</span>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="primary" id="bonus-play">старт</button>
+          <button type="button" class="subtle" id="bonus-reset">сбросить</button>
+        </div>
+        <p id="bonus-duration">3:30 всего · 0:10 в запасе</p>
+      </div>
+    </section>
     <section class="simple-stage" id="talk">
-      <p class="section-meta">51:20–56:20</p>
+      <p class="section-meta">55:00–60:00</p>
       <h2>общение</h2>
-      <p>таймер на 5 минут. если закончить ровно на 60-й минуте, оставь 51:20–55:00 в запасе и начни общение в 55:00.</p>
     </section>
     <section class="interval-sheet" id="intervals">
       <h2>расписание таймера</h2>
-      <p>время от начала занятия. после четвёртого блока заминка 41:20–51:20 и общение 51:20–56:20. запас до 60:00 — 3:40.</p>
+      <p>время от начала занятия. после четвёртого блока заминка 41:20–51:20, запас на массаж пресса 51:20–55:00 и общение 55:00–60:00.</p>
       <div id="interval-grid"></div>
     </section>
   </main>

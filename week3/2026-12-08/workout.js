@@ -4,6 +4,10 @@
   const workSeconds = 60;
   const restSeconds = 20;
   const transitionSeconds = 60;
+  const bonusWindowSeconds = 220;
+  const bonusWorkMs = 20_000;
+  const bonusRestMs = 10_000;
+  const bonusCycleMs = bonusWorkMs + bonusRestMs;
   const byId = id => document.getElementById(id);
   const panel = byId('timer');
   const play = byId('start-pause');
@@ -69,6 +73,7 @@
     blockIntervals.push({ block, duration, intervals: stages.slice(firstInterval) });
   });
   add('cool', 'заминка', 600, byId('cool'));
+  add('bonus', 'запас · массаж пресса по желанию', bonusWindowSeconds, byId('bonus'));
   add('talk', 'общение', 300, byId('talk'));
 
   const mainIndex = stages.findIndex(stage => stage.phase === 'work');
@@ -140,6 +145,12 @@
   let activeCard;
   let audio;
   let screenLock;
+  const bonusInput = byId('bonus-rounds');
+  const bonusPlay = byId('bonus-play');
+  let bonusRounds = Number(bonusInput.value);
+  let bonusStart = null;
+  let bonusElapsed = 0;
+  let bonusStep = 0;
 
   function format(ms) {
     const seconds = Math.ceil(Math.max(0, ms) / 1000);
@@ -231,10 +242,14 @@
   }
 
   function signal() {
-    if (!sound.checked || audio?.state !== 'running') return;
     const phase = stages[index]?.phase;
     const changingSides = stages[index]?.changingSides;
     const frequencies = changingSides ? [560, 760] : finished ? [680, 880] : [phase === 'work' ? 850 : 500];
+    playTones(frequencies);
+  }
+
+  function playTones(frequencies) {
+    if (!sound.checked || audio?.state !== 'running') return;
     frequencies.forEach((frequency, note) => {
       const oscillator = audio.createOscillator();
       const gain = audio.createGain();
@@ -250,16 +265,17 @@
   }
 
   async function keepScreenOn() {
-    if (!running || screenLock || !navigator.wakeLock || document.hidden) return;
+    if ((!running && bonusStart === null) || screenLock || !navigator.wakeLock || document.hidden) return;
     try {
       const lock = await navigator.wakeLock.request('screen');
-      if (running && !screenLock) screenLock = lock;
+      if ((running || bonusStart !== null) && !screenLock) screenLock = lock;
       else await lock.release();
       lock.addEventListener('release', () => { if (screenLock === lock) screenLock = null; });
     } catch {}
   }
 
   function releaseScreen() {
+    if (running || bonusStart !== null) return;
     screenLock?.release().catch(() => {});
     screenLock = null;
   }
@@ -339,6 +355,74 @@
     upcoming.section.scrollIntoView({ block: 'start' });
   });
 
+  function updateBonus(emitSignal = false) {
+    const duration = bonusRounds * bonusCycleMs;
+    const wasRunning = bonusStart !== null;
+    if (wasRunning) bonusElapsed = Math.min(duration, performance.now() - bonusStart);
+
+    const done = bonusElapsed >= duration;
+    const roundIndex = Math.floor(bonusElapsed / bonusCycleMs);
+    const withinRound = bonusElapsed % bonusCycleMs;
+    const resting = withinRound >= bonusWorkMs;
+    const step = roundIndex * 2 + Number(resting);
+    const timeLeft = (resting ? bonusCycleMs : bonusWorkMs) - withinRound;
+    if (emitSignal && step !== bonusStep) {
+      playTones(done ? [680, 880] : [resting ? 500 : 850]);
+    }
+    bonusStep = step;
+    if (done && wasRunning) {
+      bonusStart = null;
+      releaseScreen();
+    }
+
+    const paused = bonusStart === null && bonusElapsed > 0 && !done;
+    const phase = resting ? 'отдых' : 'массаж';
+    setText('bonus-clock', format(done ? 0 : timeLeft));
+    setText('bonus-phase', done ? 'готово' : paused ? phase + ' · пауза' : bonusStart !== null ? phase : 'готов к старту');
+    setText('bonus-round', 'круг ' + Math.min(roundIndex + 1, bonusRounds) + ' из ' + bonusRounds);
+    const reserve = bonusWindowSeconds * 1000 - duration;
+    const fit = reserve >= 0 ? format(reserve) + ' в запасе' : 'на ' + format(-reserve) + ' дольше окна';
+    setText('bonus-duration', format(duration) + ' всего · ' + fit);
+    bonusPlay.textContent = done ? 'заново' : bonusStart !== null ? 'пауза' : paused ? 'продолжить' : 'старт';
+    byId('bonus-reset').disabled = bonusStart === null && bonusElapsed === 0;
+  }
+
+  function resetBonus() {
+    bonusElapsed = 0;
+    bonusStart = null;
+    bonusStep = 0;
+    releaseScreen();
+    updateBonus();
+  }
+
+  bonusInput.addEventListener('change', () => {
+    const rounds = Number(bonusInput.value);
+    if (Number.isSafeInteger(rounds) && rounds >= 1 && Number.isSafeInteger(rounds * bonusCycleMs) && rounds !== bonusRounds) {
+      bonusRounds = rounds;
+      resetBonus();
+    }
+    bonusInput.value = bonusRounds;
+  });
+  bonusPlay.addEventListener('click', () => {
+    if (bonusStart !== null) {
+      updateBonus(true);
+      bonusStart = null;
+      releaseScreen();
+    } else {
+      if (bonusElapsed >= bonusRounds * bonusCycleMs) resetBonus();
+      audioReady();
+      bonusStart = performance.now() - bonusElapsed;
+      keepScreenOn();
+    }
+    updateBonus();
+  });
+  byId('bonus-reset').addEventListener('click', resetBonus);
+
+  function updateTimers() {
+    tick();
+    if (bonusStart !== null) updateBonus(true);
+  }
+
   for (const controls of inventory.values()) {
     const updateGear = () => {
       controls.level.disabled = !controls.band.checked;
@@ -349,12 +433,13 @@
     controls.band.addEventListener('change', updateGear);
     controls.level.addEventListener('change', updateGear);
   }
-  sound.addEventListener('change', () => { saveSettings(); if (running) audioReady(); });
+  sound.addEventListener('change', () => { saveSettings(); if (running || bonusStart !== null) audioReady(); });
   animation.addEventListener('change', () => { saveSettings(); updateImages(); render(); });
-  document.addEventListener('visibilitychange', () => { tick(); keepScreenOn(); });
+  document.addEventListener('visibilitychange', () => { updateTimers(); keepScreenOn(); });
 
   loadSettings();
   render();
   renderIntervals();
-  setInterval(tick, 125);
+  updateBonus();
+  setInterval(updateTimers, 125);
 })();
