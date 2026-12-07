@@ -124,7 +124,8 @@ function initialize(workouts) {
   const quick = document.querySelector('#quick-filters');
   const advanced = document.querySelector('#advanced-filters');
 
-  addOptions(document.querySelector('#week'), workouts.map(({ week }) => [week, 'Неделя ' + week]));
+  const weeks = new Set(workouts.map(workout => workout.week));
+  addOptions(document.querySelector('#week'), [...weeks].map(week => [week, 'Неделя ' + week]));
   addChoices(quick, 'focus', 'Мышцы', [...muscleOptions, ...workouts.flatMap(workout => workout.focus ?? [])]);
   addChoices(quick, 'equipment', 'Инвентарь', [...equipmentOptions, ...workouts.flatMap(equipmentTags)]);
   addChoices(advanced, 'modes', 'Режимы', ['динамика', 'статика', 'пружинки']);

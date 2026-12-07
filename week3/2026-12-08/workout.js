@@ -1,0 +1,307 @@
+(() => {
+  'use strict';
+
+  const workSeconds = 60;
+  const restSeconds = 20;
+  const transitionSeconds = 40;
+  const byId = id => document.getElementById(id);
+  const panel = byId('timer');
+  const play = byId('start-pause');
+  const previous = byId('previous');
+  const next = byId('next');
+  const sound = byId('sound');
+  const animation = byId('animation');
+  const preview = byId('timer-image');
+  const videos = [...document.querySelectorAll('img[data-gif]')];
+  const storageKey = 'workout-week3-balance-2026-12-08';
+  const stages = [];
+  let total = 0;
+
+  function add(phase, title, seconds, section, details = {}) {
+    total += seconds * 1000;
+    stages.push({ phase, title, duration: seconds * 1000, end: total, section, ...details });
+  }
+
+  add('warm', 'разминка', 600, byId('warm'));
+  const blocks = [...document.querySelectorAll('[data-block]')];
+  blocks.forEach((block, blockIndex) => {
+    const exercises = [...block.querySelectorAll('[data-exercise]')];
+    exercises.forEach((card, exerciseIndex) => {
+      const title = card.querySelector('h3').textContent;
+      const sides = [...card.querySelectorAll('[data-side]')].map(item => item.textContent);
+      const visits = sides.length ? sides : [''];
+
+      visits.forEach((side, sideIndex) => {
+        add('work', title, workSeconds, card, { card, side });
+        if (sideIndex < visits.length - 1) {
+          add('rest', 'смена стороны', restSeconds, card);
+        } else if (exerciseIndex < exercises.length - 1) {
+          add('rest', 'отдых', restSeconds, card);
+        }
+      });
+    });
+    if (blockIndex < blocks.length - 1) {
+      add('transition', 'следующий блок', transitionSeconds, blocks[blockIndex + 1]);
+    }
+  });
+  add('cool', 'заминка', 600, byId('cool'));
+  add('talk', 'общение', 600, byId('talk'));
+
+  const mainIndex = stages.findIndex(stage => stage.phase === 'work');
+  const cards = [...document.querySelectorAll('[data-exercise]')];
+  const inventory = new Map(cards.map(card => [card, {
+    weight: card.querySelector('[data-gear="dumbbell"]'),
+    band: card.querySelector('[data-gear="band"]'),
+    level: card.querySelector('[data-level]'),
+  }]));
+
+  function loadSettings() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+    sound.checked = saved.sound ?? true;
+    animation.checked = saved.animation ?? !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const [card, gear] of inventory) {
+      const value = saved.gear?.[card.id];
+      if (!value) continue;
+      gear.weight.checked = Boolean(value.weight);
+      gear.band.checked = Boolean(value.band);
+      gear.level.disabled = !gear.band.checked;
+      if ([...gear.level.options].some(option => option.value === value.level)) {
+        gear.level.value = value.level;
+      }
+    }
+  }
+
+  function saveSettings() {
+    const gear = Object.fromEntries([...inventory].map(([card, controls]) => [card.id, {
+      weight: controls.weight.checked, band: controls.band.checked, level: controls.level.value,
+    }]));
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ sound: sound.checked, animation: animation.checked, gear }));
+    } catch {}
+  }
+
+  function gearText(card) {
+    const gear = inventory.get(card);
+    if (!gear) return '';
+    const items = ['коврик'];
+    if (gear.band.checked) items.push('резинка · ' + gear.level.value);
+    if (gear.weight.checked) items.push('гантель');
+    else if (card.dataset.optionalWeight === 'true') items.push('гантель по желанию');
+    return items.join(' + ');
+  }
+
+  const visibleVideos = new Set();
+  function updateImages() {
+    for (const img of videos) {
+      const source = animation.checked && visibleVideos.has(img) ? img.dataset.gif : img.dataset.poster;
+      if (img.getAttribute('src') !== source) img.src = source;
+    }
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleVideos.add(entry.target);
+      else visibleVideos.delete(entry.target);
+    }
+    updateImages();
+  }, { rootMargin: '150px' });
+  videos.forEach(img => observer.observe(img));
+
+  let index = 0;
+  let remaining = stages[0].duration;
+  let deadline = 0;
+  let running = false;
+  let finished = false;
+  let activeCard;
+  let audio;
+  let screenLock;
+
+  function format(ms) {
+    const seconds = Math.ceil(Math.max(0, ms) / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60;
+    const tail = String(seconds % 60).padStart(2, '0');
+    return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + tail : minutes + ':' + tail;
+  }
+
+  function setText(id, value) {
+    const node = byId(id);
+    if (node.textContent !== value) node.textContent = value;
+  }
+
+  function showPreview(card) {
+    preview.hidden = !card;
+    if (!card) return;
+    const img = card.querySelector('img[data-gif]');
+    const source = animation.checked ? img.dataset.gif : img.dataset.poster;
+    if (preview.getAttribute('src') !== source) preview.src = source;
+  }
+
+  function render() {
+    const stage = stages[index];
+    const isBreak = stage?.phase === 'rest' || stage?.phase === 'transition';
+    const upcoming = isBreak ? stages[index + 1] : stage;
+    const card = upcoming?.card;
+    const title = finished ? 'тренировка завершена' : isBreak ? 'дальше · ' + upcoming.title : stage.title;
+    const phase = finished ? 'готово' : stage.phase === 'work' ? 'работа' : stage.title;
+    panel.dataset.phase = finished ? 'done' : stage.phase;
+    setText('clock', format(remaining));
+    setText('remaining', 'осталось ' + format(stage ? remaining + total - stage.end : 0));
+    setText('phase-label', phase === title ? '' : phase);
+    setText('current-title', title);
+    setText('current-side', upcoming?.side ?? '');
+    setText('current-gear', gearText(card));
+    byId('progress').value = stage ? 1 - remaining / stage.duration : 1;
+
+    if (activeCard !== card) {
+      activeCard?.removeAttribute('aria-current');
+      activeCard = card;
+      activeCard?.setAttribute('aria-current', 'step');
+    }
+    showPreview(card);
+
+    play.textContent = finished ? 'заново' : running ? 'пауза' : remaining < stage.duration ? 'продолжить' : 'старт';
+    previous.disabled = !finished && index === 0;
+    next.disabled = finished;
+    byId('reset').disabled = !running && index === 0 && remaining === stages[0].duration;
+    byId('show-stage').hidden = finished;
+  }
+
+  function audioReady() {
+    if (!sound.checked) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    try {
+      audio ??= new Audio();
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+    } catch {}
+  }
+
+  function signal() {
+    if (!sound.checked || audio?.state !== 'running') return;
+    const phase = stages[index]?.phase;
+    const changingSides = stages[index]?.title === 'смена стороны';
+    const frequencies = changingSides ? [560, 760] : finished ? [680, 880] : [phase === 'work' ? 850 : 500];
+    frequencies.forEach((frequency, note) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const time = audio.currentTime + note * .16;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, time);
+      gain.gain.exponentialRampToValueAtTime(.12, time + .02);
+      gain.gain.exponentialRampToValueAtTime(.0001, time + .13);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(time);
+      oscillator.stop(time + .14);
+    });
+  }
+
+  async function keepScreenOn() {
+    if (!running || screenLock || !navigator.wakeLock || document.hidden) return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (running && !screenLock) screenLock = lock;
+      else await lock.release();
+      lock.addEventListener('release', () => { if (screenLock === lock) screenLock = null; });
+    } catch {}
+  }
+
+  function releaseScreen() {
+    screenLock?.release().catch(() => {});
+    screenLock = null;
+  }
+
+  function finish() {
+    running = false;
+    finished = true;
+    remaining = 0;
+    releaseScreen();
+  }
+
+  // Retain the running deadline across brief background or rendering delays.
+  function tick() {
+    if (!running) return;
+    const now = performance.now();
+    const before = index;
+    while (stages[index] && now >= deadline) {
+      index += 1;
+      if (stages[index]) deadline += stages[index].duration;
+    }
+    if (index === stages.length) finish();
+    else remaining = deadline - now;
+    if (index !== before) signal();
+    render();
+  }
+
+  function goTo(destination) {
+    index = destination;
+    if (index === stages.length) finish();
+    else {
+      finished = false;
+      remaining = stages[index].duration;
+      deadline = performance.now() + remaining;
+    }
+    render();
+  }
+
+  function resetTo(destination) {
+    running = false;
+    releaseScreen();
+    goTo(destination);
+  }
+
+  play.addEventListener('click', () => {
+    if (running) {
+      tick();
+      running = false;
+      releaseScreen();
+    } else {
+      audioReady();
+      if (finished) goTo(0);
+      deadline = performance.now() + remaining;
+      running = true;
+      keepScreenOn();
+    }
+    render();
+  });
+
+  previous.addEventListener('click', () => {
+    tick();
+    goTo(Math.max(0, index - 1));
+  });
+  next.addEventListener('click', () => {
+    const before = index;
+    tick();
+    if (!finished && index === before) goTo(index + 1);
+  });
+  byId('reset').addEventListener('click', () => resetTo(0));
+  byId('main-start').addEventListener('click', () => {
+    resetTo(mainIndex);
+    stages[mainIndex].section.scrollIntoView({ block: 'start' });
+  });
+  byId('show-stage').addEventListener('click', () => {
+    const stage = stages[index];
+    if (!stage) return;
+    const upcoming = stage.phase === 'rest' || stage.phase === 'transition' ? stages[index + 1] : stage;
+    upcoming.section.scrollIntoView({ block: 'start' });
+  });
+
+  for (const controls of inventory.values()) {
+    const updateGear = () => {
+      controls.level.disabled = !controls.band.checked;
+      saveSettings();
+      render();
+    };
+    controls.weight.addEventListener('change', updateGear);
+    controls.band.addEventListener('change', updateGear);
+    controls.level.addEventListener('change', updateGear);
+  }
+  sound.addEventListener('change', () => { saveSettings(); if (running) audioReady(); });
+  animation.addEventListener('change', () => { saveSettings(); updateImages(); render(); });
+  document.addEventListener('visibilitychange', () => { tick(); keepScreenOn(); });
+
+  loadSettings();
+  render();
+  setInterval(tick, 125);
+})();

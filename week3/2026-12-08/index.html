@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ef">
+  <title>неделя 3 · баланс и координация — кор и спина</title>
+  <link rel="stylesheet" href="workout.css">
+  <script defer src="workout.js"></script>
+</head>
+<body>
+<div class="layout">
+  <header class="intro">
+    <a class="back" href="../../catalog/">← каталог тренировок</a>
+    <p class="section-meta">неделя 3 · <time datetime="2026-12-08">08.12.2026</time></p>
+    <h1>баланс<br>и координация</h1>
+    <p class="intro-focus">силовая тренировка на кор и спину</p>
+    <div class="overview">
+      <span><strong>60 минут</strong> занятие</span>
+      <span><strong>30 минут</strong> основная часть</span>
+      <span><strong>60 / 20</strong> работа / отдых, с</span>
+    </div>
+    <p class="inventory"><strong>инвентарь</strong> коврик, короткая фитнес-резинка. лёгкая гантель для мостов по желанию.</p>
+  </header>
+
+  <section class="timer" id="timer" aria-label="таймер тренировки" data-phase="warm">
+    <img class="timer-image" id="timer-image" alt="" decoding="async" hidden>
+    <div class="clock-group">
+      <span id="clock" role="timer" aria-label="до конца этапа">10:00</span>
+      <span id="remaining">осталось 1:00:00</span>
+    </div>
+    <div class="timer-details">
+      <div class="timer-announcement" aria-live="polite" aria-atomic="true">
+        <span id="phase-label">разминка</span>
+        <strong id="current-title">разминка</strong>
+        <span id="current-side"></span>
+      </div>
+      <span id="current-gear"></span>
+    </div>
+    <div class="timer-controls">
+      <button type="button" id="previous" class="subtle" aria-label="предыдущий интервал">←</button>
+      <button type="button" id="start-pause" class="primary">старт</button>
+      <button type="button" id="next" class="subtle" aria-label="следующий интервал">→</button>
+      <button type="button" id="reset" class="subtle" aria-label="сбросить таймер" title="сбросить таймер">↺</button>
+    </div>
+    <div class="timer-options">
+      <label><input id="sound" type="checkbox" checked> звук</label>
+      <label><input id="animation" type="checkbox" checked> гифки</label>
+      <button type="button" id="show-stage">к этапу ↓</button>
+    </div>
+    <progress id="progress" max="1" value="0" aria-label="прогресс интервала"></progress>
+    <noscript><p>включи javascript, чтобы запустить таймер.</p></noscript>
+  </section>
+
+  <nav class="jump" aria-label="этапы программы">
+    <ol>
+      <li><a href="#warm"><span>00:00</span> разминка</a></li>
+      <li><a href="#block-1"><span>10:00</span> кор, баланс и координация</a></li>
+<li><a href="#block-2"><span>18:20</span> спина и грудной отдел</a></li>
+<li><a href="#block-3"><span>25:20</span> стабилизация корпуса и скручивания</a></li>
+<li><a href="#block-4"><span>36:20</span> спина и контроль лопаток</a></li>
+      <li><a href="#cool"><span>40:00</span> заминка</a></li>
+      <li><a href="#talk"><span>50:00</span> общение</a></li>
+    </ol>
+    <button type="button" id="main-start">перейти к основной части</button>
+  </nav>
+
+  <main>
+    <section class="simple-stage" id="warm">
+      <p class="section-meta">00:00–10:00</p>
+      <h2>разминка</h2>
+      <ul>
+        <li><b>3 минуты.</b> стоя разомни плечи, таз и голеностопы.</li>
+        <li><b>4 минуты.</b> перенос веса и поочерёдный подъём разноимённых руки и колена.</li>
+        <li><b>3 минуты.</b> опустись на четвереньки, подготовь кисти и опору на руки.</li>
+      </ul>
+    </section>
+    <section class="block" id="block-1" data-block>
+  <div class="block-heading">
+    <p class="section-meta">10:00–18:20 · четвереньки и планка</p>
+    <h2>кор, баланс и координация</h2>
+  </div>
+  <article class="exercise" id="bird-dog" data-exercise data-order="1" data-optional-weight="false">
+    <div class="media">
+      <img src="media/bird-dog.jpg" data-gif="media/bird-dog.gif" data-poster="media/bird-dog.jpg"
+           alt="«птица-собака»" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>«птица-собака»</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>встань на четвереньки, ладони под плечами и колени под тазом.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе собери разноимённые локоть и колено под животом. на вдохе вытяни руку вперёд, согнутую ногу уведи назад.</dd></div>
+        <div><dt>ключ техники</dt><dd>отталкивайся опорной ладонью. держи таз параллельно коврику.</dd></div>
+        <div><dt>акцент</dt><dd>ягодичные, разгибатели спины и стабилизаторы корпуса.</dd></div>
+      </dl>
+      <p class="tip">Меняй диагональ после каждого повторения.</p>
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="bear-step" data-exercise data-order="2" data-optional-weight="false">
+    <div class="media">
+      <img src="media/bear-step.jpg" data-gif="media/bear-step.gif" data-poster="media/bear-step.jpg"
+           alt="шаги из медвежьего упора в планку" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>шаги из медвежьего упора в планку</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>ладони под плечами, колени под тазом и чуть над полом.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе шагни назад одной и второй ногой. на вдохе поочерёдно верни их под таз.</dd></div>
+        <div><dt>ключ техники</dt><dd>держи таз ровно. меняй ведущую ногу.</dd></div>
+        <div><dt>акцент</dt><dd>мышцы живота и плечевой пояс, сопротивление прогибу и развороту.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="bear-band" data-exercise data-order="3" data-optional-weight="false">
+    <div class="media">
+      <img src="media/bear-band.jpg" data-gif="media/bear-band.gif" data-poster="media/bear-band.jpg"
+           alt="подъём и разведение коленей с петлёй" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>подъём и разведение коленей с петлёй</h3>
+      <p class="exercise-meta">60 с · короткая резинка на бёдрах</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>встань на четвереньки, петля чуть выше коленей.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе подними колени на пару сантиметров и разведи бёдра. на вдохе сведи и легко коснись коврика.</dd></div>
+        <div><dt>ключ техники</dt><dd>плечи над ладонями. удерживай таз и поясницу.</dd></div>
+        <div><dt>акцент</dt><dd>стабилизаторы корпуса и плеч, средние ягодичные.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band" checked> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level >
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="bear-twist" data-exercise data-order="4" data-optional-weight="false">
+    <div class="media">
+      <img src="media/bear-twist.jpg" data-gif="media/bear-twist.gif" data-poster="media/bear-twist.jpg"
+           alt="повороты коленей в медвежьем упоре" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>повороты коленей в медвежьем упоре</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>ладони под плечами, согнутые колени слегка над ковриком.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе разверни колени и таз в одну сторону, на вдохе вернись в центр. чередуй стороны.</dd></div>
+        <div><dt>ключ техники</dt><dd>толкай пол ладонями. поворачивайся в контролируемой амплитуде.</dd></div>
+        <div><dt>акцент</dt><dd>косые мышцы живота и стабилизаторы плечевого пояса.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="side-plank" data-exercise data-order="5" data-optional-weight="false">
+    <div class="media">
+      <img src="media/side-plank.jpg" data-gif="media/side-plank.gif" data-poster="media/side-plank.jpg"
+           alt="скручивание в боковой планке" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>скручивание в боковой планке</h3>
+      <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
+      <ol class="sides"><li data-side>опора на левое предплечье</li><li data-side>опора на правое предплечье</li></ol>
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>боковая планка на предплечье, локоть под плечом, таз поднят.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе проведи свободную руку под корпусом, на вдохе раскрой грудную клетку.</dd></div>
+        <div><dt>ключ техники</dt><dd>держи таз высоко. для облегчения поставь нижнее колено на коврик.</dd></div>
+        <div><dt>акцент</dt><dd>косые мышцы живота, стабилизаторы плеча и боковая линия бедра.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
+<section class="block" id="block-2" data-block>
+  <div class="block-heading">
+    <p class="section-meta">18:20–25:20 · лёжа на животе</p>
+    <h2>спина и грудной отдел</h2>
+  </div>
+  <article class="exercise landscape" id="elbows" data-exercise data-order="6" data-optional-weight="false">
+    <div class="media">
+      <img src="media/elbows.jpg" data-gif="media/elbows.gif" data-poster="media/elbows.jpg"
+           alt="подъём локтей с руками у затылка" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>подъём локтей с руками у затылка</h3>
+      <p class="exercise-meta">60 с · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, пальцы легко касаются затылка.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе приподними локти и верх груди, на вдохе опусти.</dd></div>
+        <div><dt>ключ техники</dt><dd>шея продолжает линию спины. не дави руками на голову.</dd></div>
+        <div><dt>акцент</dt><dd>верх спины, задние дельты и разгибатели спины.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise landscape" id="alternate-reach" data-exercise data-order="7" data-optional-weight="false">
+    <div class="media">
+      <img src="media/alternate-reach.jpg" data-gif="media/alternate-reach.gif" data-poster="media/alternate-reach.jpg"
+           alt="попеременный подъём прямой руки вперёд" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>попеременный подъём прямой руки вперёд</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, руки вытянуты вперёд, большие пальцы вверх.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе подними одну руку, на вдохе опусти. поменяй руку.</dd></div>
+        <div><dt>ключ техники</dt><dd>удлиняй руку вперёд, сохраняй положение таза и груди.</dd></div>
+        <div><dt>акцент</dt><dd>мышцы вокруг лопаток и задняя часть плечевого пояса.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise landscape" id="arm-arc" data-exercise data-order="8" data-optional-weight="false">
+    <div class="media">
+      <img src="media/arm-arc.jpg" data-gif="media/arm-arc.gif" data-poster="media/arm-arc.jpg"
+           alt="широкая дуга рукой с раскрытием груди" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>широкая дуга рукой с раскрытием груди</h3>
+      <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
+      <ol class="sides"><li data-side>работает левая рука</li><li data-side>работает правая рука</li></ol>
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, обе руки вытянуты вперёд.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе проведи рабочую руку по широкой дуге и раскрой грудную клетку. на вдохе вернись.</dd></div>
+        <div><dt>ключ техники</dt><dd>оставь таз на коврике. поворачивайся грудным отделом.</dd></div>
+        <div><dt>акцент</dt><dd>мышцы лопаток и разгибатели грудного отдела.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise landscape" id="t-raise" data-exercise data-order="9" data-optional-weight="false">
+    <div class="media">
+      <img src="media/t-raise.jpg" data-gif="media/t-raise.gif" data-poster="media/t-raise.jpg"
+           alt="подъём рук в «Т»" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>подъём рук в «Т»</h3>
+      <p class="exercise-meta">60 с · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, руки в стороны на уровне плеч, большие пальцы вверх.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе слегка подними обе руки, на вдохе опусти.</dd></div>
+        <div><dt>ключ техники</dt><dd>не подтягивай плечи к ушам. двигайся без рывка.</dd></div>
+        <div><dt>акцент</dt><dd>средняя трапеция, ромбовидные и задние дельты.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
+<section class="block" id="block-3" data-block>
+  <div class="block-heading">
+    <p class="section-meta">25:20–36:20 · лёжа на спине → обратный упор</p>
+    <h2>стабилизация корпуса и скручивания</h2>
+  </div>
+  <article class="exercise" id="bridge-march" data-exercise data-order="10" data-optional-weight="true">
+    <div class="media">
+      <img src="media/bridge-march.jpg" data-gif="media/bridge-march.gif" data-poster="media/bridge-march.jpg"
+           alt="марш в ягодичном мосту" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>марш в ягодичном мосту</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · гантель по желанию</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на спине, стопы на коврике. подними таз, руки над грудью.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе подтяни одно колено, на вдохе верни стопу. поменяй сторону.</dd></div>
+        <div><dt>ключ техники</dt><dd>держи таз на одной высоте и одной линии.</dd></div>
+        <div><dt>акцент</dt><dd>ягодичные, задняя поверхность бедра и стабилизаторы корпуса.</dd></div>
+      </dl>
+      <p class="tip">На GIF показана гантель. Можно держать руки над грудью без веса.</p>
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="bridge-pullover" data-exercise data-order="11" data-optional-weight="true">
+    <div class="media">
+      <img src="media/bridge-pullover.jpg" data-gif="media/bridge-pullover.gif" data-poster="media/bridge-pullover.jpg"
+           alt="одноопорный мост с разгибанием ноги и пуловером" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>одноопорный мост с разгибанием ноги и пуловером</h3>
+      <p class="exercise-meta">60 с на каждую сторону · гантель по желанию</p>
+      <ol class="sides"><li data-side>опора на левую стопу</li><li data-side>опора на правую стопу</li></ol>
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>таз поднят, одна стопа на коврике. другую ногу согни и подними, руки над грудью.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе выпрями свободную ногу по диагонали и уведи руки за голову. на вдохе вернись.</dd></div>
+        <div><dt>ключ техники</dt><dd>сократи амплитуду, если поднимаются рёбра или разворачивается таз.</dd></div>
+        <div><dt>акцент</dt><dd>ягодичные, задняя поверхность бедра, мышцы корпуса и плечевого пояса.</dd></div>
+      </dl>
+      <p class="tip">На GIF показана гантель. Можно отводить руки за голову без веса.</p>
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="cross-press" data-exercise data-order="12" data-optional-weight="false">
+    <div class="media">
+      <img src="media/cross-press.jpg" data-gif="media/cross-press.gif" data-poster="media/cross-press.jpg"
+           alt="диагональное давление в колено" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>диагональное давление в колено</h3>
+      <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
+      <ol class="sides"><li data-side>левая ладонь давит в правое колено</li><li data-side>правая ладонь давит в левое колено</li></ol>
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на спине, бёдра над тазом. ладонь и противоположное колено давят друг в друга.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе сохрани давление и опусти свободную ногу, на вдохе верни.</dd></div>
+        <div><dt>ключ техники</dt><dd>удерживай таз ровным. не меняй опорную диагональ до сигнала.</dd></div>
+        <div><dt>акцент</dt><dd>стабилизация корпуса и косые мышцы живота.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="curl-lower" data-exercise data-order="13" data-optional-weight="false">
+    <div class="media">
+      <img src="media/curl-lower.jpg" data-gif="media/curl-lower.gif" data-poster="media/curl-lower.jpg"
+           alt="опускание ног в удержании скручивания" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>опускание ног в удержании скручивания</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа, руки у головы, лопатки слегка приподняты, ноги согнуты.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе опусти одну ногу, на вдохе верни. чередуй ноги.</dd></div>
+        <div><dt>ключ техники</dt><dd>удлиняй шею. опускай ногу настолько, насколько контролируешь поясницу.</dd></div>
+        <div><dt>акцент</dt><dd>прямая мышца живота и стабилизаторы корпуса.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="diagonal-crunch" data-exercise data-order="14" data-optional-weight="false">
+    <div class="media">
+      <img src="media/diagonal-crunch.jpg" data-gif="media/diagonal-crunch.gif" data-poster="media/diagonal-crunch.jpg"
+           alt="диагональное скручивание с касанием голени" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>диагональное скручивание с касанием голени</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на спине, лопатки слегка приподняты, ноги в воздухе.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе потянись рукой к голени по диагонали, на вдохе вернись. чередуй стороны.</dd></div>
+        <div><dt>ключ техники</dt><dd>скручивайся рёбрами. держи шею свободной.</dd></div>
+        <div><dt>акцент</dt><dd>косые и прямая мышцы живота.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise" id="reverse-table" data-exercise data-order="15" data-optional-weight="false">
+    <div class="media">
+      <img src="media/reverse-table.jpg" data-gif="media/reverse-table.gif" data-poster="media/reverse-table.jpg"
+           alt="обратный стол с подъёмом коленей" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>обратный стол с подъёмом коленей</h3>
+      <p class="exercise-meta">60 с · стороны чередуются · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>ладони сзади, стопы на коврике и колени согнуты, таз поднят.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе подтяни одно колено, на вдохе верни стопу. чередуй ноги.</dd></div>
+        <div><dt>ключ техники</dt><dd>отталкивайся ладонями, удерживай высоту таза.</dd></div>
+        <div><dt>акцент</dt><dd>ягодичные, задняя поверхность бедра, плечевой пояс и стабилизаторы корпуса.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
+<section class="block" id="block-4" data-block>
+  <div class="block-heading">
+    <p class="section-meta">36:20–40:00 · лёжа на животе</p>
+    <h2>спина и контроль лопаток</h2>
+  </div>
+  <article class="exercise landscape" id="w-pull" data-exercise data-order="16" data-optional-weight="false">
+    <div class="media">
+      <img src="media/w-pull.jpg" data-gif="media/w-pull.gif" data-poster="media/w-pull.jpg"
+           alt="вытяжение и тяга в «W»" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>вытяжение и тяга в «W»</h3>
+      <p class="exercise-meta">60 с · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, руки вытянуты вперёд.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе согни руки и потяни локти к бокам. на вдохе вытягивай руки обратно.</dd></div>
+        <div><dt>ключ техники</dt><dd>сохраняй длинную шею. веди движение лопатками.</dd></div>
+        <div><dt>акцент</dt><dd>средняя часть спины и задние дельты.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise landscape" id="y-raise" data-exercise data-order="17" data-optional-weight="false">
+    <div class="media">
+      <img src="media/y-raise.jpg" data-gif="media/y-raise.gif" data-poster="media/y-raise.jpg"
+           alt="подъём рук в «Y»" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>подъём рук в «Y»</h3>
+      <p class="exercise-meta">60 с · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, руки по диагонали вперёд.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе приподними обе руки, на вдохе опусти.</dd></div>
+        <div><dt>ключ техники</dt><dd>удлиняй руки по диагонали. держи нижние рёбра близко к полу.</dd></div>
+        <div><dt>акцент</dt><dd>мышцы, управляющие положением лопаток.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="exercise landscape" id="i-raise" data-exercise data-order="18" data-optional-weight="false">
+    <div class="media">
+      <img src="media/i-raise.jpg" data-gif="media/i-raise.gif" data-poster="media/i-raise.jpg"
+           alt="подъём обеих рук в «I»" loading="lazy" decoding="async">
+    </div>
+    <div class="exercise-body">
+      <h3>подъём обеих рук в «I»</h3>
+      <p class="exercise-meta">60 с · без дополнительного инвентаря</p>
+
+      <dl class="technique">
+        <div><dt>исходное положение</dt><dd>лёжа на животе, обе руки вытянуты вперёд близко к линии головы.</dd></div>
+        <div><dt>движение и дыхание</dt><dd>на выдохе приподними обе руки, на вдохе опусти.</dd></div>
+        <div><dt>ключ техники</dt><dd>держи небольшую амплитуду и спокойную поясницу.</dd></div>
+        <div><dt>акцент</dt><dd>стабилизаторы лопаток и разгибатели грудного отдела.</dd></div>
+      </dl>
+
+      <details class="gear">
+        <summary>инвентарь для упражнения</summary>
+        <div class="gear-options">
+          <label><input type="checkbox" data-gear="dumbbell"> гантель</label>
+          <label><input type="checkbox" data-gear="band"> резинка</label>
+          <label class="band-level">сопротивление
+            <select data-level disabled>
+              <option value="лёгкая">лёгкая</option>
+              <option value="средняя">средняя</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
+    <section class="simple-stage" id="cool">
+      <p class="section-meta">40:00–50:00</p>
+      <h2>заминка</h2>
+      <p>спокойно подвигай грудным отделом и бёдрами, разгрузи кисти. заверши несколькими спокойными дыхательными циклами.</p>
+    </section>
+    <section class="simple-stage" id="talk">
+      <p class="section-meta">50:00–60:00</p>
+      <h2>общение</h2>
+    </section>
+    <details class="reserve">
+      <summary>резерв</summary>
+      <ul>
+        <li>повороты обоих коленей лёжа · на выдохе уведи колени в сторону, на вдохе верни. плечи на коврике.</li>
+        <li>повтор тяги в «W» · небольшая амплитуда и короткая пауза у рёбер.</li>
+      </ul>
+    </details>
+  </main>
+</div>
+</body>
+</html>
