@@ -3,7 +3,7 @@
 
   const workSeconds = 60;
   const restSeconds = 20;
-  const transitionSeconds = 40;
+  const transitionSeconds = 60;
   const byId = id => document.getElementById(id);
   const panel = byId('timer');
   const play = byId('start-pause');
@@ -13,8 +13,9 @@
   const animation = byId('animation');
   const preview = byId('timer-image');
   const videos = [...document.querySelectorAll('img[data-gif]')];
-  const storageKey = 'workout-week3-balance-2026-12-08';
+  const storageKey = 'workout-week3-balance-2026-12-08-progression';
   const stages = [];
+  const blockIntervals = [];
   let total = 0;
 
   function add(phase, title, seconds, section, details = {}) {
@@ -25,24 +26,32 @@
   add('warm', 'разминка', 600, byId('warm'));
   const blocks = [...document.querySelectorAll('[data-block]')];
   blocks.forEach((block, blockIndex) => {
-    const exercises = [...block.querySelectorAll('[data-exercise]')];
-    exercises.forEach((card, exerciseIndex) => {
-      const title = card.querySelector('h3').textContent;
-      const sides = [...card.querySelectorAll('[data-side]')].map(item => item.textContent);
-      const visits = sides.length ? sides : [''];
+    const start = total;
+    const firstInterval = stages.length;
+    const standalone = block.dataset.mode === 'intervals';
+    const groups = [...block.querySelectorAll(standalone ? '[data-exercise]' : '[data-progression]')];
+    groups.forEach((group, groupIndex) => {
+      const exercises = standalone ? [group] : [...group.querySelectorAll('[data-exercise]')];
+      const labels = group.dataset.progression === 'levels' ? ['подводящее', 'усложнение'] : [];
+      exercises.forEach((card, cardIndex) => {
+        const title = card.querySelector('h3').textContent;
+        const sides = [...card.querySelectorAll('[data-side]')].map(item => item.textContent);
+        const visits = sides.length ? sides : [''];
 
-      visits.forEach((side, sideIndex) => {
-        add('work', title, workSeconds, card, { card, side });
-        if (sideIndex < visits.length - 1) {
-          add('rest', 'смена стороны', restSeconds, card);
-        } else if (exerciseIndex < exercises.length - 1) {
-          add('rest', 'отдых', restSeconds, card);
-        }
+        visits.forEach((side, sideIndex) => {
+          if (sideIndex > 0) add('rest', 'смена стороны', restSeconds, card, { changingSides: true });
+          add('work', title, workSeconds, card, { card, side, switchingSide: sideIndex > 0, workLabel: labels[cardIndex] ?? 'работа' });
+        });
       });
+      if (groupIndex < groups.length - 1) {
+        add('rest', standalone ? 'отдых' : 'отдых после связки', restSeconds, group);
+      }
     });
+    const duration = total - start;
     if (blockIndex < blocks.length - 1) {
-      add('transition', 'следующий блок', transitionSeconds, blocks[blockIndex + 1]);
+      add('transition', 'отдых между блоками', transitionSeconds, blocks[blockIndex + 1]);
     }
+    blockIntervals.push({ block, duration, intervals: stages.slice(firstInterval) });
   });
   add('cool', 'заминка', 600, byId('cool'));
   add('talk', 'общение', 600, byId('talk'));
@@ -125,6 +134,32 @@
     return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + tail : minutes + ':' + tail;
   }
 
+  function renderIntervals() {
+    const grid = byId('interval-grid');
+    for (const { block, duration, intervals } of blockIntervals) {
+      const box = document.createElement('section');
+      const heading = document.createElement('h3');
+      const list = document.createElement('ol');
+      const blockNumber = blocks.indexOf(block) + 1;
+      heading.textContent = blockNumber + '. ' + block.querySelector('h2').textContent + ' · ' + format(duration);
+      for (const stage of intervals) {
+        const row = document.createElement('li');
+        const time = document.createElement('span');
+        const name = document.createElement('span');
+        const length = document.createElement('span');
+        row.dataset.phase = stage.phase;
+        time.textContent = format(stage.end - stage.duration);
+        const workLabel = stage.workLabel === 'работа' ? '' : stage.workLabel;
+        name.textContent = [workLabel, stage.title, stage.side].filter(Boolean).join(' · ');
+        length.textContent = format(stage.duration);
+        row.append(time, name, length);
+        list.append(row);
+      }
+      box.append(heading, list);
+      grid.append(box);
+    }
+  }
+
   function setText(id, value) {
     const node = byId(id);
     if (node.textContent !== value) node.textContent = value;
@@ -144,7 +179,8 @@
     const upcoming = isBreak ? stages[index + 1] : stage;
     const card = upcoming?.card;
     const title = finished ? 'тренировка завершена' : isBreak ? 'дальше · ' + upcoming.title : stage.title;
-    const phase = finished ? 'готово' : stage.phase === 'work' ? 'работа' : stage.title;
+    const workLabel = stage?.switchingSide ? stage.workLabel + ' · вторая сторона' : stage?.workLabel;
+    const phase = finished ? 'готово' : stage.phase === 'work' ? workLabel : stage.title;
     panel.dataset.phase = finished ? 'done' : stage.phase;
     setText('clock', format(remaining));
     setText('remaining', 'осталось ' + format(stage ? remaining + total - stage.end : 0));
@@ -181,7 +217,7 @@
   function signal() {
     if (!sound.checked || audio?.state !== 'running') return;
     const phase = stages[index]?.phase;
-    const changingSides = stages[index]?.title === 'смена стороны';
+    const changingSides = stages[index]?.changingSides;
     const frequencies = changingSides ? [560, 760] : finished ? [680, 880] : [phase === 'work' ? 850 : 500];
     frequencies.forEach((frequency, note) => {
       const oscillator = audio.createOscillator();
@@ -303,5 +339,6 @@
 
   loadSettings();
   render();
+  renderIntervals();
   setInterval(tick, 125);
 })();

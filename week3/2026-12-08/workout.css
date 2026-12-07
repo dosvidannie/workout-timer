@@ -128,6 +128,39 @@ h1 {
 .simple-stage ul, .reserve ul { margin: .45rem 0 0; padding-inline-start: 1.4rem; }
 h2 { font-size: clamp(1.45rem, 3.5vw, 2.25rem); line-height: 1.12; letter-spacing: -.035em; margin: .25rem 0 .6rem; }
 .block-heading { margin-bottom: .85rem; }
+.progression-jump {
+  margin: .25rem 0;
+  padding-left: 1.3rem;
+  font-size: .92rem;
+}
+.progression-jump a { text-underline-offset: .16em; }
+.progression {
+  padding-left: .8rem;
+  border-left: 2px solid #cfb9e3;
+  margin: 1.3rem 0;
+  scroll-margin-top: var(--header-offset);
+}
+.progression-heading { margin: 0 0 .65rem; }
+.progression-heading h3 { font-size: 1.08rem; line-height: 1.25; }
+.progression-heading p { margin-top: .14rem; color: var(--accent); font-size: .88rem; font-weight: 620; }
+.interval-link { display: inline-block; margin-left: .7rem; font-size: .9rem; }
+.interval-sheet { margin-top: 2rem; scroll-margin-top: var(--header-offset); }
+.interval-sheet > p { margin-bottom: .75rem; color: var(--muted); font-size: .9rem; }
+#interval-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+#interval-grid section { background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; padding: .8rem; }
+#interval-grid h3 { font-size: .98rem; line-height: 1.25; }
+#interval-grid ol { list-style: none; padding: 0; margin: .4rem 0 0; }
+#interval-grid li {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr) 2.2rem;
+  gap: .35rem;
+  border-top: 1px solid var(--line);
+  font-size: .83rem;
+  padding: .26rem 0;
+}
+#interval-grid li span:first-child, #interval-grid li span:last-child { font-variant-numeric: tabular-nums; }
+#interval-grid li span:last-child { text-align: right; }
+#interval-grid li[data-phase="rest"], #interval-grid li[data-phase="transition"] { color: var(--accent-dark); background: var(--tint); }
 .exercise {
   display: grid;
   grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
@@ -179,4 +212,6 @@ h2 { font-size: clamp(1.45rem, 3.5vw, 2.25rem); line-height: 1.12; letter-spacin
   .exercise { grid-template-columns: minmax(0, 1fr); gap: .67rem; padding: .72rem; }
   .media { height: 13.5rem; }
   .landscape .media { height: 12rem; }
+  .interval-link { margin: .5rem 0 0; }
+  #interval-grid { grid-template-columns: minmax(0, 1fr); }
 }
