@@ -30,17 +30,32 @@
     const firstInterval = stages.length;
     const standalone = block.dataset.mode === 'intervals';
     const groups = [...block.querySelectorAll(standalone ? '[data-exercise]' : '[data-progression]')];
+    let exerciseNumber = 0;
     groups.forEach((group, groupIndex) => {
       const exercises = standalone ? [group] : [...group.querySelectorAll('[data-exercise]')];
       const labels = group.dataset.progression === 'levels' ? ['подводящее', 'усложнение'] : [];
       exercises.forEach((card, cardIndex) => {
-        const title = card.querySelector('h3').textContent;
+        const heading = card.querySelector('h3');
+        const title = heading.textContent;
+        exerciseNumber += 1;
+        const number = document.createElement('span');
+        number.className = 'exercise-number';
+        number.textContent = exerciseNumber + '. ';
+        heading.prepend(number);
         const sides = [...card.querySelectorAll('[data-side]')].map(item => item.textContent);
         const visits = sides.length ? sides : [''];
+        const immediate = card.dataset.sideChange === 'immediate';
 
         visits.forEach((side, sideIndex) => {
-          if (sideIndex > 0) add('rest', 'смена стороны', restSeconds, card, { changingSides: true });
-          add('work', title, workSeconds, card, { card, side, switchingSide: sideIndex > 0, workLabel: labels[cardIndex] ?? 'работа' });
+          const switchingSide = sideIndex > 0;
+          if (switchingSide && !immediate) {
+            add('rest', 'смена стороны', restSeconds, card, { changingSides: true });
+          }
+          add('work', title, workSeconds, card, {
+            card, side, exerciseNumber, switchingSide,
+            changingSides: switchingSide && immediate,
+            workLabel: labels[cardIndex] ?? 'работа',
+          });
         });
       });
       if (groupIndex < groups.length - 1) {
@@ -54,7 +69,7 @@
     blockIntervals.push({ block, duration, intervals: stages.slice(firstInterval) });
   });
   add('cool', 'заминка', 600, byId('cool'));
-  add('talk', 'общение', 600, byId('talk'));
+  add('talk', 'общение', 300, byId('talk'));
 
   const mainIndex = stages.findIndex(stage => stage.phase === 'work');
   const cards = [...document.querySelectorAll('[data-exercise]')];
@@ -150,7 +165,8 @@
         row.dataset.phase = stage.phase;
         time.textContent = format(stage.end - stage.duration);
         const workLabel = stage.workLabel === 'работа' ? '' : stage.workLabel;
-        name.textContent = [workLabel, stage.title, stage.side].filter(Boolean).join(' · ');
+        const description = [workLabel, stage.title, stage.side].filter(Boolean).join(' · ');
+        name.textContent = stage.exerciseNumber ? stage.exerciseNumber + '. ' + description : description;
         length.textContent = format(stage.duration);
         row.append(time, name, length);
         list.append(row);

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ef">
   <title>неделя 3 · баланс и координация — кор и спина</title>
-  <link rel="stylesheet" href="workout.css?v=3">
-  <script defer src="workout.js?v=3"></script>
+  <link rel="stylesheet" href="workout.css?v=4">
+  <script defer src="workout.js?v=4"></script>
 </head>
 <body>
 <div class="layout">
@@ -16,8 +16,8 @@
     <h1>баланс<br>и координация</h1>
     <p class="intro-focus">силовая тренировка на кор и спину</p>
     <div class="overview">
-      <span><strong>62 минуты</strong> занятие</span>
-      <span><strong>32 минуты</strong> основная часть</span>
+      <span><strong>56:20</strong> по таймеру</span>
+      <span><strong>31:20</strong> основная часть</span>
       <span><strong>60 / 60 / 20</strong> кор, с</span>
       <span><strong>60 / 20</strong> спина, с</span>
     </div>
@@ -28,7 +28,7 @@
     <img class="timer-image" id="timer-image" alt="" decoding="async" hidden>
     <div class="clock-group">
       <span id="clock" role="timer" aria-label="до конца этапа">10:00</span>
-      <span id="remaining">осталось 1:02:00</span>
+      <span id="remaining">осталось 56:20</span>
     </div>
     <div class="timer-details">
       <div class="timer-announcement" aria-live="polite" aria-atomic="true">
@@ -57,11 +57,11 @@
     <ol>
       <li><a href="#warm"><span>00:00</span> разминка</a></li>
       <li><a href="#block-1"><span>10:00</span> кор · прогрессии в упоре и мост</a></li>
-      <li><a href="#block-2"><span>19:00</span> спина и грудной отдел</a></li>
-      <li><a href="#block-3"><span>26:20</span> кор · координация и скручивания</a></li>
-      <li><a href="#block-4"><span>35:40</span> спина и контроль лопаток</a></li>
-      <li><a href="#cool"><span>42:00</span> заминка</a></li>
-      <li><a href="#talk"><span>52:00</span> общение</a></li>
+      <li><a href="#block-2"><span>18:40</span> спина и грудной отдел</a></li>
+      <li><a href="#block-3"><span>26:00</span> кор · координация и скручивания</a></li>
+      <li><a href="#block-4"><span>35:00</span> спина и контроль лопаток</a></li>
+      <li><a href="#cool"><span>41:20</span> заминка</a></li>
+      <li><a href="#talk"><span>51:20</span> общение</a></li>
     </ol>
     <button type="button" id="main-start">перейти к основной части</button>
     <a class="interval-link" href="#intervals">расписание по секундам ↓</a>
@@ -79,13 +79,13 @@
     </section>
     <section class="block" id="block-1" data-block>
   <div class="block-heading">
-    <p class="section-meta">10:00–18:00</p>
+    <p class="section-meta">10:00–17:40</p>
     <h2>кор · прогрессии в упоре и мост</h2>
-    <ol class="progression-jump" aria-label="связки первого блока кора">
+    <ul class="progression-jump" aria-label="связки первого блока кора">
       <li><a href="#plank-progression">касания коленями → шаги в планку</a></li>
       <li><a href="#bridge-progression">марш → одноопорный мост слева и справа</a></li>
       <li><a href="#bear-progression">разведение с петлёй → повороты коленей</a></li>
-    </ol>
+    </ul>
   </div>
   <div class="progression" id="plank-progression" data-progression="levels">
     <div class="progression-heading">
@@ -158,7 +158,7 @@
   <div class="progression" id="bridge-progression" data-progression="levels">
     <div class="progression-heading">
       <h3>прогрессия ягодичного моста</h3>
-      <p>60 с марш · 60 с левая опора · 20 с смена · 60 с правая опора · 20 с отдых</p>
+      <p>60 с марш · 60 с левая опора → сразу 60 с правая опора · 20 с отдых</p>
     </div>
 <article class="exercise" id="bridge-march" data-exercise data-optional-weight="false">
     <div class="media">
@@ -191,7 +191,7 @@
       </details>
     </div>
   </article>
-<article class="exercise" id="bridge-pullover" data-exercise data-optional-weight="false">
+<article class="exercise" id="bridge-pullover" data-exercise data-side-change="immediate" data-optional-weight="false">
     <div class="media">
       <img src="media/bridge-pullover.jpg" data-gif="media/bridge-pullover.gif" data-poster="media/bridge-pullover.jpg"
            alt="одноопорный мост с разгибанием ноги и пуловером" loading="lazy" decoding="async">
@@ -199,7 +199,7 @@
     <div class="exercise-body">
       <h3>одноопорный мост с разгибанием ноги и пуловером</h3>
       <p class="exercise-meta">60 с на каждую сторону · натянутая резинка в руках</p>
-      <ol class="sides"><li data-side>опора на левую стопу</li><li data-side>опора на правую стопу</li></ol>
+      <ul class="sides"><li data-side>опора на левую стопу</li><li data-side>опора на правую стопу</li></ul>
       <dl class="technique">
         <div><dt>исходное положение</dt><dd>таз поднят, одна стопа на коврике. другую ногу согни и подними. натяни лёгкую резинку между ладонями над грудью.</dd></div>
         <div><dt>движение и дыхание</dt><dd>на выдохе выпрями свободную ногу по диагонали и веди руки за голову. на вдохе верни руки и колено. работай минуту на каждой опорной ноге.</dd></div>
@@ -294,7 +294,7 @@
 </section>
 <section class="block" id="block-2" data-block data-mode="intervals">
   <div class="block-heading">
-    <p class="section-meta">19:00–25:20 · лёжа на животе · видео № 3</p>
+    <p class="section-meta">18:40–25:00 · лёжа на животе · видео № 3</p>
     <h2>спина и грудной отдел</h2>
     <p>пять рабочих интервалов. широкая дуга рукой выполняется отдельно с каждой стороны.</p>
   </div>
@@ -368,7 +368,7 @@
     <div class="exercise-body">
       <h3>широкая дуга рукой с раскрытием груди</h3>
       <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
-      <ol class="sides"><li data-side>работает левая рука</li><li data-side>работает правая рука</li></ol>
+      <ul class="sides"><li data-side>работает левая рука</li><li data-side>работает правая рука</li></ul>
       <dl class="technique">
         <div><dt>исходное положение</dt><dd>лёжа на животе, обе руки вытянуты вперёд.</dd></div>
         <div><dt>движение и дыхание</dt><dd>на выдохе проведи рабочую руку по широкой дуге и раскрой грудную клетку. на вдохе вернись.</dd></div>
@@ -425,18 +425,18 @@
 </section>
 <section class="block" id="block-3" data-block>
   <div class="block-heading">
-    <p class="section-meta">26:20–34:40</p>
+    <p class="section-meta">26:00–34:00</p>
     <h2>кор · координация и скручивания</h2>
-    <ol class="progression-jump" aria-label="связки второго блока кора">
+    <ul class="progression-jump" aria-label="связки второго блока кора">
       <li><a href="#dead-bug-progression">мёртвый жук → диагональное давление</a></li>
       <li><a href="#crunch-sequence">скручивание → обратный стол</a></li>
       <li><a href="#side-plank-sequence">боковая планка на обе стороны</a></li>
-    </ol>
+    </ul>
   </div>
   <div class="progression" id="dead-bug-progression" data-progression="levels">
     <div class="progression-heading">
       <h3>от мёртвого жука к диагональному давлению</h3>
-      <p>60 с жук · 60 с первая диагональ · 20 с смена · 60 с вторая диагональ · 20 с отдых</p>
+      <p>60 с жук · 60 с первая диагональ → сразу 60 с вторая диагональ · 20 с отдых</p>
     </div>
 <article class="exercise" id="dead-bug" data-exercise data-optional-weight="false">
     <div class="media">
@@ -469,7 +469,7 @@
       </details>
     </div>
   </article>
-<article class="exercise" id="cross-press" data-exercise data-optional-weight="false">
+<article class="exercise" id="cross-press" data-exercise data-side-change="immediate" data-optional-weight="false">
     <div class="media">
       <img src="media/cross-press.jpg" data-gif="media/cross-press.gif" data-poster="media/cross-press.jpg"
            alt="диагональное давление в колено" loading="lazy" decoding="async">
@@ -477,7 +477,7 @@
     <div class="exercise-body">
       <h3>диагональное давление в колено</h3>
       <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
-      <ol class="sides"><li data-side>левая ладонь давит в правое колено</li><li data-side>правая ладонь давит в левое колено</li></ol>
+      <ul class="sides"><li data-side>левая ладонь давит в правое колено</li><li data-side>правая ладонь давит в левое колено</li></ul>
       <dl class="technique">
         <div><dt>исходное положение</dt><dd>лёжа на спине, бёдра над тазом. ладонь и противоположное колено давят друг в друга.</dd></div>
         <div><dt>движение и дыхание</dt><dd>на выдохе сохрани давление и опусти свободную ногу, на вдохе верни.</dd></div>
@@ -582,7 +582,7 @@
     <div class="exercise-body">
       <h3>скручивание в боковой планке</h3>
       <p class="exercise-meta">60 с на каждую сторону · без дополнительного инвентаря</p>
-      <ol class="sides"><li data-side>опора на левое предплечье</li><li data-side>опора на правое предплечье</li></ol>
+      <ul class="sides"><li data-side>опора на левое предплечье</li><li data-side>опора на правое предплечье</li></ul>
       <dl class="technique">
         <div><dt>исходное положение</dt><dd>боковая планка на предплечье, локоть под плечом, таз поднят.</dd></div>
         <div><dt>движение и дыхание</dt><dd>на выдохе проведи свободную руку под корпусом, на вдохе раскрой грудную клетку.</dd></div>
@@ -609,7 +609,7 @@
 </section>
 <section class="block" id="block-4" data-block data-mode="intervals">
   <div class="block-heading">
-    <p class="section-meta">35:40–42:00 · лёжа на животе · видео № 4</p>
+    <p class="section-meta">35:00–41:20 · лёжа на животе · видео № 4</p>
     <h2>спина и контроль лопаток</h2>
     <p>пять движений из второго видео на спину в исходном порядке.</p>
   </div>
@@ -770,17 +770,18 @@
   </article>
 </section>
     <section class="simple-stage" id="cool">
-      <p class="section-meta">42:00–52:00</p>
+      <p class="section-meta">41:20–51:20</p>
       <h2>заминка</h2>
       <p>спокойно подвигай грудным отделом и бёдрами, разгрузи кисти. заверши несколькими спокойными дыхательными циклами.</p>
     </section>
     <section class="simple-stage" id="talk">
-      <p class="section-meta">52:00–62:00</p>
+      <p class="section-meta">51:20–56:20</p>
       <h2>общение</h2>
+      <p>таймер на 5 минут. если закончить ровно на 60-й минуте, оставь 51:20–55:00 в запасе и начни общение в 55:00.</p>
     </section>
     <section class="interval-sheet" id="intervals">
-      <h2>расписание по интервалам</h2>
-      <p>время от начала занятия. 10 минут разминки, 10 минут заминки и 10 минут общения входят в общее время.</p>
+      <h2>расписание таймера</h2>
+      <p>время от начала занятия. после четвёртого блока заминка 41:20–51:20 и общение 51:20–56:20. запас до 60:00 — 3:40.</p>
       <div id="interval-grid"></div>
     </section>
   </main>
