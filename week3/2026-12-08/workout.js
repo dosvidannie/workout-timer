@@ -4,7 +4,7 @@
   const workSeconds = 60;
   const restSeconds = 20;
   const transitionSeconds = 60;
-  const bonusWindowSeconds = 220;
+  const bonusWindowSeconds = 80;
   const bonusWorkMs = 20_000;
   const bonusRestMs = 10_000;
   const bonusCycleMs = bonusWorkMs + bonusRestMs;
@@ -193,9 +193,9 @@
   }
 
   function showPreview(card) {
-    preview.hidden = !card;
-    if (!card) return;
-    const img = card.querySelector('img[data-gif]');
+    const img = card?.querySelector('img[data-gif]');
+    preview.hidden = !img;
+    if (!img) return;
     const source = animation.checked ? img.dataset.gif : img.dataset.poster;
     if (preview.getAttribute('src') !== source) preview.src = source;
   }
